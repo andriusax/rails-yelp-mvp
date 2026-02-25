@@ -1,0 +1,16 @@
+
+<div class="container">
+  <h1>All Restaurants</h1>
+  <%= link_to "Add a restaurant", "/restaurants/new", class: "btn btn-primary" %>
+  <ol>
+    <% @restaurants.each do |restaurant| %>
+    <li>
+      <%= link_to restaurant.name, restaurant_path(restaurant) %>
+      <%= link_to "✍️", edit_restaurant_path(restaurant) %>
+      <%= link_to "🗑️", restaurant_path(restaurant),
+                        data: { turbo_method: :delete, turbo_confirm: "Are you sure?"} %>
+    </li>
+     <% end %>
+  </ol>
+
+</div>

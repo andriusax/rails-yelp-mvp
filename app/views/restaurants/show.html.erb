@@ -1,0 +1,21 @@
+<div class="container">
+
+  <h2>Restaurant - <%= @restaurant.name %></h2>
+  <h3>Category: <%= @restaurant.category %></h3>
+  <p>Address: <%= @restaurant.address %></p>
+
+   <%= link_to "<- Back", root_path, class: "btn btn-primary" %>
+
+  <h2>Reviews</h2>
+  <ul>
+    <% @restaurant.reviews.each do |review| %>
+      <li>
+        <strong>Rating:</strong> <%= review.rating %><br>
+        <%= review.content %>
+      </li>
+      <hr>
+    <% end %>
+  </ul>
+
+  <%= link_to "Write a review", new_review_path(@restaurant), class: "btn btn-primary"  %>
+</div>
